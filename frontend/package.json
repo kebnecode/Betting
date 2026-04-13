@@ -1,0 +1,23 @@
+{
+  "name": "crypto-betting-frontend",
+  "version": "1.0.0",
+  "description": "Crypto betting and NFT platform frontend",
+  "scripts": {
+    "dev": "live-server --port=3000 --host=localhost",
+    "build": "echo 'Build completed - static files ready'",
+    "serve": "python -m http.server 8080"
+  },
+  "dependencies": {
+    "ethers": "^6.8.0",
+    "@metamask/detect-provider": "^2.0.0",
+    "axios": "^1.6.0",
+    "chart.js": "^4.4.0",
+    "qrcode": "^1.5.3"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "keywords": ["crypto", "betting", "nft", "blockchain", "ethereum"],
+  "author": "Your Name",
+  "license": "MIT"
+}

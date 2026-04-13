@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Betting & NFT Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-dice"></i>
+                <span>CryptoBet NFT</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#games" class="nav-link">Games</a></li>
+                <li><a href="#betting" class="nav-link">Betting</a></li>
+                <li><a href="#nft" class="nav-link">NFT Market</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="connectWallet" class="btn btn-primary">
+                    <i class="fas fa-wallet"></i> Connect Wallet
+                </button>
+                <button id="walletInfo" class="btn btn-secondary" style="display: none;">
+                    <i class="fas fa-user"></i> <span id="walletAddress"></span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to Crypto Betting & NFT Platform</h1>
+                    <p class="hero-subtitle">Experience the future of decentralized gaming and NFT trading</p>
+                    <div class="hero-buttons">
+                        <button onclick="showSection('games')" class="btn btn-lg btn-primary">
+                            <i class="fas fa-gamepad"></i> Start Playing
+                        </button>
+                        <button onclick="showSection('nft')" class="btn btn-lg btn-secondary">
+                            <i class="fas fa-image"></i> Explore NFTs
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <h3>$2.5M+</h3>
+                        <p>Total Volume</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>10K+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>500+</h3>
+                        <p>NFTs Listed</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>50+</h3>
+                        <p>Games Available</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <div class="container">
+                <h2 class="section-title">Available Games</h2>
+                <div class="game-filters">
+                    <button class="filter-btn active" data-filter="all">All Games</button>
+                    <button class="filter-btn" data-filter="sports">Sports</button>
+                    <button class="filter-btn" data-filter="casino">Casino</button>
+                    <button class="filter-btn" data-filter="prediction">Prediction</button>
+                    <button class="filter-btn" data-filter="live">Live</button>
+                </div>
+                <div id="gamesGrid" class="games-grid">
+                    <!-- Games will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Betting Section -->
+        <section id="betting" class="section">
+            <div class="container">
+                <h2 class="section-title">Place Your Bet</h2>
+                <div id="bettingInterface" class="betting-interface">
+                    <div class="betting-card">
+                        <h3 id="gameTitle">Select a game to start betting</h3>
+                        <div id="gameDetails" class="game-details">
+                            <p>Choose from the available games to place your bet</p>
+                        </div>
+                        <div id="betForm" class="bet-form" style="display: none;">
+                            <div class="form-group">
+                                <label>Select Your Prediction</label>
+                                <div id="betOptions" class="bet-options">
+                                    <!-- Bet options will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Bet Amount</label>
+                                <div class="amount-input">
+                                    <input type="number" id="betAmount" min="0.001" step="0.001" placeholder="0.000">
+                                    <select id="betCurrency">
+                                        <option value="ETH">ETH</option>
+                                        <option value="USDT">USDT</option>
+                                        <option value="USDC">USDC</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Potential Win: <span id="potentialWin">0.000</span></label>
+                            </div>
+                            <button id="placeBet" class="btn btn-primary btn-lg">
+                                <i class="fas fa-dice"></i> Place Bet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NFT Marketplace Section -->
+        <section id="nft" class="section">
+            <div class="container">
+                <h2 class="section-title">NFT Marketplace</h2>
+                <div class="nft-actions">
+                    <button id="mintNFT" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Mint NFT
+                    </button>
+                    <button id="myNFTs" class="btn btn-secondary">
+                        <i class="fas fa-images"></i> My NFTs
+                    </button>
+                </div>
+                <div class="nft-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="art">Art</button>
+                    <button class="filter-btn" data-filter="gaming">Gaming</button>
+                    <button class="filter-btn" data-filter="collectibles">Collectibles</button>
+                </div>
+                <div id="nftGrid" class="nft-grid">
+                    <!-- NFTs will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2 class="section-title">Your Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Portfolio Overview</h3>
+                        <div class="balance-info">
+                            <div class="balance-item">
+                                <span>ETH Balance:</span>
+                                <span id="ethBalance">0.000</span>
+                            </div>
+                            <div class="balance-item">
+                                <span>USDT Balance:</span>
+                                <span id="usdtBalance">0.00</span>
+                            </div>
+                            <div class="balance-item">
+                                <span>USDC Balance:</span>
+                                <span id="usdcBalance">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Betting History</h3>
+                        <canvas id="bettingChart"></canvas>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Recent Transactions</h3>
+                        <div id="transactionsList" class="transactions-list">
+                            <!-- Transactions will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>NFT Portfolio</h3>
+                        <div id="nftPortfolio" class="nft-portfolio">
+                            <!-- User NFTs will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="connectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Connect Your Wallet</h2>
+            <div class="wallet-options">
+                <button class="wallet-option" onclick="connectMetaMask()">
+                    <i class="fab fa-ethereum"></i>
+                    <span>MetaMask</span>
+                </button>
+                <button class="wallet-option" onclick="connectWalletConnect()">
+                    <i class="fas fa-link"></i>
+                    <span>WalletConnect</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="nftModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="nftModalTitle">NFT Details</h2>
+            <div id="nftModalContent">
+                <!-- NFT details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Chat Panel -->
+    <div id="chatPanel" class="chat-panel">
+        <div class="chat-panel-header">
+            <h3><i class="fas fa-comments"></i> Live Chat</h3>
+            <button id="chatToggle" class="btn btn-sm btn-secondary">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="chat-panel-content">
+            <div class="chat-rooms">
+                <h4>Chat Rooms</h4>
+                <div id="chatRoomsList" class="rooms-list">
+                    <!-- Chat rooms will be loaded here -->
+                </div>
+            </div>
+            <div class="chat-container" id="chatContainer">
+                <p>Select a room to start chatting</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button id="floatingChatBtn" class="floating-chat-btn" style="display: none;">
+        <i class="fas fa-comments"></i>
+        <span class="chat-badge" id="chatBadge" style="display: none;">0</span>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/wallet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/betting.js"></script>
+    <script src="js/nft.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
